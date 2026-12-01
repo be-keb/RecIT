@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111719">
+  <meta name="description" content="Evidence-first passive domain intelligence from public DNS, RDAP, and certificate transparency records.">
+  <base href="./">
+  <title>Domain Intel — Passive OSINT Workbench</title>
+  <link rel="icon" type="image/svg+xml" href="./domain-intel-mark.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <a class="brand" href="#top" aria-label="Domain Intel home"><span class="brand-mark"><i></i></span><span class="brand-name">DOMAIN<span>INTEL</span></span></a>
+      <div class="rail-caption">WORKSPACE</div>
+      <nav aria-label="Main navigation"><a class="nav-item active" href="#overview"><span class="nav-glyph">◫</span>Overview</a><a class="nav-item" href="#assets"><span class="nav-glyph">⌘</span>Evidence</a><a class="nav-item" href="#methodology"><span class="nav-glyph">≋</span>Methodology</a></nav>
+      <div class="rail-bottom"><span class="live-dot"></span><span>PASSIVE MODE</span><small>v0.1.0 · MVP</small></div>
+    </aside>
+    <main id="top" class="main-area">
+      <header class="topbar"><div class="crumb">WORKSPACE <span>/</span> DOMAIN INTELLIGENCE</div><div class="top-meta"><span class="status-pill"><i></i> PUBLIC SOURCES ONLY</span><button id="export-json" class="quiet-button" disabled>Export JSON</button><button id="export-html" class="quiet-button" disabled>Export HTML</button></div></header>
+      <section id="overview" class="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span> EVIDENCE-FIRST RECONNAISSANCE</div>
+        <h1>Know what the<br><em>public record</em> says.</h1>
+        <p class="hero-copy">A focused, passive look at public DNS, registration, and certificate records. Every observation keeps its source. No target probing.</p>
+        <form id="lookup-form" class="lookup-form">
+          <label for="domain-input">TARGET DOMAIN</label>
+          <div class="input-row"><span class="input-prefix">⌕</span><input id="domain-input" name="domain" type="text" autocomplete="off" spellcheck="false" placeholder="example.org" maxlength="253" required><button id="run-button" type="submit"><span>Run public lookup</span><span class="arrow">→</span></button></div>
+          <div class="scope-row"><label class="check-label"><input id="authorization" type="checkbox"><span class="check-box"></span><span>I am authorized to review this domain and understand this uses passive public sources only.</span></label><span class="scope-note">HOSTNAME ONLY · NO URLS</span></div>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </form>
+        <div class="source-strip"><span>LOOKUP SOURCES</span><b>DNS-over-HTTPS</b><i></i><b>RDAP</b><i></i><b>Certificate Transparency</b></div>
+        <div class="demo-row"><button id="load-demo" type="button" class="quiet-button">Load sample report</button><span>Illustrative sample data only; selecting it sends no queries.</span></div>
+      </section>
+      <section id="report" class="report" hidden aria-live="polite">
+        <div class="report-head"><div><div class="eyebrow"><span class="eyebrow-line"></span> COLLECTION REPORT</div><h2 id="report-title">—</h2><p id="report-subtitle" class="report-subtitle"></p></div><div class="report-badge"><span class="live-dot"></span><span>PASSIVE COLLECTION</span></div></div>
+        <div class="metric-strip"><div class="metric"><span>OBSERVATIONS</span><strong id="metric-records">0</strong></div><div class="metric"><span>SOURCES RUN</span><strong id="metric-sources">0/3</strong></div><div class="metric"><span>NEEDS REVIEW</span><strong id="metric-review">0</strong></div><div class="metric"><span>DATA QUALITY</span><strong id="metric-quality">—</strong></div></div>
+        <div class="section-heading"><div><span class="section-number">01</span><h3>Collection status</h3></div><span class="section-hint">INDEPENDENT SOURCE RESULTS</span></div>
+        <div id="collector-list" class="collector-list"></div>
+        <div class="section-heading" id="assets"><div><span class="section-number">02</span><h3>Evidence inventory</h3></div><span id="evidence-count" class="section-hint">0 RECORDS</span></div>
+        <div class="filter-row"><label class="search-wrap"><span>⌕</span><input id="search-input" type="search" placeholder="Filter observations…" aria-label="Filter observations"></label><select id="type-filter" aria-label="Filter by record type"><option value="">All record types</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>RECORD</th><th>TYPE</th><th>CONFIDENCE</th><th>VERIFICATION</th><th>SOURCE</th></tr></thead><tbody id="record-body"></tbody></table><div id="empty-records" class="empty-state" hidden><span class="empty-icon">⌕</span><strong>No data found</strong><p>No matching public records were returned for this section.</p></div></div>
+        <div class="section-heading"><div><span class="section-number">03</span><h3>Security observations</h3></div><span class="section-hint">HUMAN REVIEW REQUIRED</span></div>
+        <div id="observations" class="observation-list"></div>
+        <div class="section-heading" id="methodology"><div><span class="section-number">04</span><h3>Scope &amp; methodology</h3></div><span class="section-hint">READ BEFORE INTERPRETING</span></div>
+        <div class="method-card"><p id="method-text"></p><ul id="limitations"></ul></div>
+        <div class="section-heading"><div><span class="section-number">APPENDIX</span><h3>Structured report sections</h3></div><span class="section-hint">FIXED ORDER · EMPTY STATES INCLUDED</span></div>
+        <div id="report-sections" class="report-sections"></div>
+        <div class="report-footer"><span id="footer-stamp"></span><span>PUBLIC RECORDS ARE NOT OWNERSHIP PROOF</span></div>
+      </section>
+      <section id="welcome-state" class="welcome-state"><span class="welcome-mark">⌁</span><div><strong>Start with a domain you are authorized to review.</strong><p>The report will show all requested modules—even when a source returns no data or is unavailable.</p></div><span class="welcome-index">REPORT / 001</span></section>
+      <footer class="page-footer"><span>DOMAIN INTEL <i>·</i> PASSIVE OSINT WORKBENCH</span><span>PUBLIC DATA CAN BE STALE, INCOMPLETE, OR MISATTRIBUTED.</span></footer>
+    </main>
+  </div>
+</body>
+</html>
